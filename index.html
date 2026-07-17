@@ -8,14 +8,133 @@
   href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..900&family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600&display=swap"
   rel="stylesheet"
 />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"></script>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 <style>
+  :root {
+    --bark: #1E2A1A;
+    --bark-deep: #141D12;
+    --bone: #EDE6D6;
+    --tan: #A6875C;
+    --blaze-bright: #E8590C;
+    --line: #3A4A32;
+    --muted: #7C8A70;
+    --muted2: #9C8A6E;
+    --muted3: #6E7A64;
+  }
+
+  * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: radial-gradient(ellipse at top, var(--bark), var(--bark-deep));
+  }
+
   input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   input[type=number] { -moz-appearance: textfield; }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
+
+  .header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
+  .header svg { margin-bottom: 12px; opacity: 0.9; }
+  .header h1 {
+    color: var(--bone);
+    font-family: 'Fraunces', serif;
+    font-weight: 650;
+    font-size: 2.1rem;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .header p { margin: 4px 0 0; font-size: 0.9rem; color: var(--tan); }
+  .reset-btn {
+    margin-top: 16px;
+    padding: 10px 18px;
+    color: var(--bone);
+    border: 1px solid var(--blaze-bright);
+    border-radius: 3px;
+    background: transparent;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    font-family: 'Work Sans', sans-serif;
+  }
+  .reset-btn:hover { background: rgba(232,89,12,0.15); }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: rgba(237,230,214,0.03);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .top-grid { grid-template-columns: 1fr; } }
+
+  .beams-panel { display: flex; flex-direction: column; gap: 24px; }
+  @media (min-width: 640px) { .beams-panel { flex-direction: row; } }
+
+  .divider-v { display: none; width: 1px; background: var(--line); align-self: stretch; }
+  @media (min-width: 640px) { .divider-v { display: block; } }
+
+  .side-col { flex: 1; min-width: 0; }
+  .side-label {
+    color: var(--bone);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .field-group { margin-bottom: 14px; }
+  .group-label {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field-label { color: var(--tan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .field-hint { color: var(--muted); font-size: 10px; line-height: 1.2; }
+  .field input {
+    width: 100%;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: rgba(237,230,214,0.06);
+    color: var(--bone);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    text-align: right;
+    padding: 7px 8px;
+  }
+  .field input:focus { outline: none; border-color: var(--blaze-bright); box-shadow: 0 0 0 2px rgba(232,89,12,0.25); }
+
+  .count-note { font-size: 12px; text-align: center; color: var(--muted2); margin: 0 0 24px; }
+
+  .score-plate {
+    border: 2px solid var(--tan);
+    border-radius: 6px;
+    padding: 22px;
+    background: linear-gradient(180deg, rgba(166,135,92,0.12), rgba(166,135,92,0.03));
+  }
+  .score-title { text-align: center; color: var(--tan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 16px; }
+  .score-rows { display: grid; grid-template-columns: 1fr auto; row-gap: 10px; column-gap: 12px; color: var(--bone); font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+  .score-rows .val { text-align: right; }
+  .score-divider { height: 1px; background: var(--line); margin: 16px 0; }
+  .score-final { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .score-final:last-child { margin-bottom: 0; }
+  .score-final .label { color: var(--bone); font-size: 14px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .score-final .big { font-family: 'Fraunces', serif; font-weight: 700; color: var(--blaze-bright); font-size: 1.8rem; }
+  .score-final .small { font-family: 'Fraunces', serif; font-weight: 600; color: var(--tan); font-size: 1.2rem; }
+
+  .footnote { font-size: 12px; text-align: center; color: var(--muted3); line-height: 1.6; margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -24,50 +143,19 @@
 <script type="text/babel">
 const { useState, useMemo } = React;
 
-const PALETTE = {
-  bark: "#1E2A1A",
-  barkDeep: "#141D12",
-  bone: "#EDE6D6",
-  walnut: "#5C3E28",
-  tan: "#A6875C",
-  blaze: "#D2481C",
-  blazeBright: "#E8590C",
-  line: "#3A4A32",
-};
-
-function NumField({ label, hint, value, onChange, placeholder = "0", accent }) {
+function NumField({ label, hint, value, onChange }) {
   return (
-    <label className="flex flex-col gap-1">
-      <span
-        className="text-xs uppercase tracking-widest"
-        style={{ color: PALETTE.tan, fontFamily: "'Work Sans', sans-serif", fontSize: "11px", letterSpacing: "0.12em" }}
-      >
-        {label}
-      </span>
-      {hint && (
-        <span
-          style={{ color: "#7C8A70", fontFamily: "'Work Sans', sans-serif", fontSize: "10px", marginTop: "-4px", lineHeight: "1.2" }}
-        >
-          {hint}
-        </span>
-      )}
+    <label className="field">
+      <span className="field-label">{label}</span>
+      {hint && <span className="field-hint">{hint}</span>}
       <input
         type="number"
         inputMode="decimal"
         step="0.125"
         min="0"
         value={value}
-        placeholder={placeholder}
+        placeholder="0"
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-sm border px-2 py-1.5 text-right text-base focus:outline-none focus:ring-2"
-        style={{
-          background: "rgba(237,230,214,0.06)",
-          borderColor: accent ? PALETTE.blazeBright : PALETTE.line,
-          borderWidth: "1px",
-          borderStyle: "solid",
-          color: PALETTE.bone,
-          fontFamily: "'JetBrains Mono', monospace",
-        }}
       />
     </label>
   );
@@ -90,51 +178,24 @@ const H_HINTS = [
 function SideColumn({ side, beam, setBeam, points, setPoint, circs, setCirc }) {
   const label = side === "L" ? "Left beam" : "Right beam";
   return (
-    <div className="flex-1" style={{ minWidth: "140px" }}>
-      <div
-        className="text-xs font-semibold uppercase pb-1 border-b mb-3"
-        style={{ color: PALETTE.bone, borderColor: PALETTE.line, letterSpacing: "0.15em" }}
-      >
-        {label}
-      </div>
-      <div className="mb-3">
+    <div className="side-col">
+      <div className="side-label">{label}</div>
+      <div className="field-group">
         <NumField label="Main beam length" value={beam} onChange={setBeam} />
       </div>
-      <div className="mb-3">
-        <div
-          className="uppercase mb-1.5"
-          style={{ color: "#7C8A70", fontSize: "10px", letterSpacing: "0.1em" }}
-        >
-          Point lengths
-        </div>
-        <div className="grid grid-cols-2 gap-x-2 gap-y-3">
+      <div className="field-group">
+        <div className="group-label">Point lengths</div>
+        <div className="field-grid">
           {points.map((v, i) => (
-            <NumField
-              key={i}
-              label={`G-${i + 1}`}
-              hint={G_HINTS[i]}
-              value={v}
-              onChange={(val) => setPoint(i, val)}
-            />
+            <NumField key={i} label={`G-${i + 1}`} hint={G_HINTS[i]} value={v} onChange={(val) => setPoint(i, val)} />
           ))}
         </div>
       </div>
-      <div>
-        <div
-          className="uppercase mb-1.5"
-          style={{ color: "#7C8A70", fontSize: "10px", letterSpacing: "0.1em" }}
-        >
-          Circumferences
-        </div>
-        <div className="grid grid-cols-2 gap-x-2 gap-y-3">
+      <div className="field-group" style={{ marginBottom: 0 }}>
+        <div className="group-label">Circumferences</div>
+        <div className="field-grid">
           {circs.map((v, i) => (
-            <NumField
-              key={i}
-              label={`H-${i + 1}`}
-              hint={H_HINTS[i]}
-              value={v}
-              onChange={(val) => setCirc(i, val)}
-            />
+            <NumField key={i} label={`H-${i + 1}`} hint={H_HINTS[i]} value={v} onChange={(val) => setCirc(i, val)} />
           ))}
         </div>
       </div>
@@ -150,7 +211,6 @@ function num(v) {
 function AntlerScorer() {
   const [spread, setSpread] = useState("");
   const [abnormal, setAbnormal] = useState("");
-
   const [beamR, setBeamR] = useState("");
   const [beamL, setBeamL] = useState("");
   const [pointsR, setPointsR] = useState(["", "", "", "", ""]);
@@ -159,14 +219,10 @@ function AntlerScorer() {
   const [circsL, setCircsL] = useState(["", "", "", ""]);
 
   const resetAll = () => {
-    setSpread("");
-    setAbnormal("");
-    setBeamR("");
-    setBeamL("");
-    setPointsR(["", "", "", "", ""]);
-    setPointsL(["", "", "", "", ""]);
-    setCircsR(["", "", "", ""]);
-    setCircsL(["", "", "", ""]);
+    setSpread(""); setAbnormal("");
+    setBeamR(""); setBeamL("");
+    setPointsR(["", "", "", "", ""]); setPointsL(["", "", "", "", ""]);
+    setCircsR(["", "", "", ""]); setCircsL(["", "", "", ""]);
   };
 
   const setPointAt = (side) => (i, val) => {
@@ -202,130 +258,69 @@ function AntlerScorer() {
     const ptCountR = pR.filter((v) => v > 0).length;
     const ptCountL = pL.filter((v) => v > 0).length;
 
-    return { gross, totalDiff, abn, netTypical, netNonTypical, spreadCredit, ptCountR, ptCountL };
+    return { gross, totalDiff, abn, netTypical, netNonTypical, ptCountR, ptCountL };
   }, [spread, abnormal, beamR, beamL, pointsR, pointsL, circsR, circsL]);
 
   const fmt = (n) => (Math.round(n * 8) / 8).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        width: "100%",
-        background: `radial-gradient(ellipse at top, ${PALETTE.bark}, ${PALETTE.barkDeep})`,
-        fontFamily: "'Work Sans', sans-serif",
-      }}
-    >
-      <div className="max-w-3xl mx-auto px-4 py-10">
-        <div className="flex flex-col items-center text-center mb-8">
-          <svg width="120" height="72" viewBox="0 0 120 72" style={{ marginBottom: "12px", opacity: 0.9 }}>
-            <g stroke={PALETTE.tan} strokeWidth="2.2" fill="none" strokeLinecap="round">
-              <path d="M60 68 C58 46 50 34 44 18" />
-              <path d="M50 34 C44 30 38 28 32 30" />
-              <path d="M46 24 C40 20 34 19 29 21" />
-              <path d="M44 18 C42 12 38 8 33 6" />
-              <path d="M60 68 C62 46 70 34 76 18" />
-              <path d="M70 34 C76 30 82 28 88 30" />
-              <path d="M74 24 C80 20 86 19 91 21" />
-              <path d="M76 18 C78 12 82 8 87 6" />
-            </g>
-          </svg>
-          <h1
-            style={{
-              color: PALETTE.bone,
-              fontFamily: "'Fraunces', serif",
-              fontWeight: 650,
-              fontSize: "2.25rem",
-              letterSpacing: "-0.01em",
-              margin: 0,
-            }}
-          >
-            Antler Scorer
-          </h1>
-          <p className="mt-1 text-sm" style={{ color: PALETTE.tan }}>
-            Field measurements for typical whitetail — B&C-style method
-          </p>
-          <button
-            onClick={resetAll}
-            className="mt-4 px-4 py-2 rounded-sm"
-            style={{
-              color: PALETTE.bone,
-              borderColor: PALETTE.blazeBright,
-              borderWidth: "1px",
-              borderStyle: "solid",
-              background: "transparent",
-              fontSize: "11px",
-              textTransform: "uppercase",
-              letterSpacing: "0.15em",
-              cursor: "pointer",
-            }}
-          >
-            Reset all values
-          </button>
-        </div>
-
-        <div
-          className="rounded-md p-4 mb-6 grid grid-cols-2 gap-4"
-          style={{ borderColor: PALETTE.line, borderWidth: "1px", borderStyle: "solid", background: "rgba(237,230,214,0.03)" }}
-        >
-          <NumField label="Inside spread" value={spread} onChange={setSpread} />
-          <NumField label="Abnormal points, total length" value={abnormal} onChange={setAbnormal} />
-        </div>
-
-        <div
-          className="rounded-md p-4 mb-6 flex flex-col gap-6 sm:flex-row"
-          style={{ borderColor: PALETTE.line, borderWidth: "1px", borderStyle: "solid", background: "rgba(237,230,214,0.03)" }}
-        >
-          <SideColumn side="L" beam={beamL} setBeam={setBeamL} points={pointsL} setPoint={setPointAt("L")} circs={circsL} setCirc={setCircAt("L")} />
-          <div className="hidden sm:block" style={{ width: "1px", background: PALETTE.line }} />
-          <SideColumn side="R" beam={beamR} setBeam={setBeamR} points={pointsR} setPoint={setPointAt("R")} circs={circsR} setCirc={setCircAt("R")} />
-        </div>
-
-        <p className="text-xs mb-6 text-center" style={{ color: "#9C8A6E" }}>
-          Points counted: {result.ptCountL} left · {result.ptCountR} right — enter 0 for tines that don't exist
-        </p>
-
-        <div
-          className="rounded-md p-6"
-          style={{
-            borderColor: PALETTE.tan,
-            borderWidth: "2px",
-            borderStyle: "solid",
-            background: "linear-gradient(180deg, rgba(166,135,92,0.12), rgba(166,135,92,0.03))",
-          }}
-        >
-          <div className="text-center mb-4" style={{ color: PALETTE.tan, fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.2em" }}>
-            Score card
-          </div>
-          <div className="grid grid-cols-2 gap-y-3 text-sm" style={{ color: PALETTE.bone, fontFamily: "'JetBrains Mono', monospace" }}>
-            <span>Gross score</span>
-            <span className="text-right">{fmt(result.gross)}"</span>
-            <span>Symmetry deduction</span>
-            <span className="text-right">− {fmt(result.totalDiff)}"</span>
-            <span>Abnormal points</span>
-            <span className="text-right">{fmt(result.abn)}"</span>
-          </div>
-          <div className="my-4" style={{ height: "1px", background: PALETTE.line }} />
-          <div className="flex justify-between items-baseline mb-2">
-            <span style={{ color: PALETTE.bone, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.03em" }}>Net typical</span>
-            <span style={{ fontFamily: "'Fraunces', serif", fontWeight: 700, color: PALETTE.blazeBright, fontSize: "1.875rem" }}>
-              {fmt(result.netTypical)}"
-            </span>
-          </div>
-          <div className="flex justify-between items-baseline">
-            <span style={{ color: PALETTE.bone, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.03em" }}>Net non-typical</span>
-            <span style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, color: PALETTE.tan, fontSize: "1.25rem" }}>
-              {fmt(result.netNonTypical)}"
-            </span>
-          </div>
-        </div>
-
-        <p className="text-xs mt-6 text-center" style={{ color: "#6E7A64", lineHeight: "1.6" }}>
-          Unofficial estimate for personal use. Official Boone & Crockett or
-          Pope & Young scoring requires a certified scorer and, for record
-          books, a 60-day drying period.
-        </p>
+    <div className="page">
+      <div className="header">
+        <svg width="120" height="72" viewBox="0 0 120 72">
+          <g stroke="#A6875C" strokeWidth="2.2" fill="none" strokeLinecap="round">
+            <path d="M60 68 C58 46 50 34 44 18" />
+            <path d="M50 34 C44 30 38 28 32 30" />
+            <path d="M46 24 C40 20 34 19 29 21" />
+            <path d="M44 18 C42 12 38 8 33 6" />
+            <path d="M60 68 C62 46 70 34 76 18" />
+            <path d="M70 34 C76 30 82 28 88 30" />
+            <path d="M74 24 C80 20 86 19 91 21" />
+            <path d="M76 18 C78 12 82 8 87 6" />
+          </g>
+        </svg>
+        <h1>Antler Scorer</h1>
+        <p>Field measurements for typical whitetail — B&C-style method</p>
+        <button className="reset-btn" onClick={resetAll}>Reset all values</button>
       </div>
+
+      <div className="panel top-grid">
+        <NumField label="Inside spread" value={spread} onChange={setSpread} />
+        <NumField label="Abnormal points, total length" value={abnormal} onChange={setAbnormal} />
+      </div>
+
+      <div className="panel beams-panel">
+        <SideColumn side="L" beam={beamL} setBeam={setBeamL} points={pointsL} setPoint={setPointAt("L")} circs={circsL} setCirc={setCircAt("L")} />
+        <div className="divider-v" />
+        <SideColumn side="R" beam={beamR} setBeam={setBeamR} points={pointsR} setPoint={setPointAt("R")} circs={circsR} setCirc={setCircAt("R")} />
+      </div>
+
+      <p className="count-note">
+        Points counted: {result.ptCountL} left · {result.ptCountR} right — enter 0 for tines that don't exist
+      </p>
+
+      <div className="score-plate">
+        <div className="score-title">Score card</div>
+        <div className="score-rows">
+          <span>Gross score</span><span className="val">{fmt(result.gross)}"</span>
+          <span>Symmetry deduction</span><span className="val">− {fmt(result.totalDiff)}"</span>
+          <span>Abnormal points</span><span className="val">{fmt(result.abn)}"</span>
+        </div>
+        <div className="score-divider" />
+        <div className="score-final">
+          <span className="label">Net typical</span>
+          <span className="big">{fmt(result.netTypical)}"</span>
+        </div>
+        <div className="score-final">
+          <span className="label">Net non-typical</span>
+          <span className="small">{fmt(result.netNonTypical)}"</span>
+        </div>
+      </div>
+
+      <p className="footnote">
+        Unofficial estimate for personal use. Official Boone & Crockett or
+        Pope & Young scoring requires a certified scorer and, for record
+        books, a 60-day drying period.
+      </p>
     </div>
   );
 }
